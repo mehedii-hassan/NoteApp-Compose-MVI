@@ -1,7 +1,6 @@
 package com.example.notesdemocompose.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -12,17 +11,17 @@ import com.example.notesdemocompose.presentation.screens.NotesScreen
 @Composable
 fun NavGraph(
     navController: NavHostController = rememberNavController(),
-    startDestination: String = "note_screen"
+    startDestination: String = Screen.NotesScreen.route
 ) {
     NavHost(
         navController,
         startDestination
     ) {
-        composable(route = "note_screen") {
+        composable(Screen.NotesScreen.route) {
             NotesScreen(navController)
         }
 
-        composable("add_edit_note_screen") {
+        composable(Screen.AddEditNoteScreen.route) {
             AddEditNoteScreen()
         }
     }

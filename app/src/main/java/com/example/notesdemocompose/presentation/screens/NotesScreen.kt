@@ -113,8 +113,6 @@ fun NotesScreen(
         FloatingActionButton(
             onClick = {
                 navController.navigate("add_edit_note_screen")
-                Toast.makeText(context, "Clicked", Toast.LENGTH_SHORT).show()
-
             },
             containerColor = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 40.dp, end = 20.dp)
