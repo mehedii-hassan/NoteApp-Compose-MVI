@@ -6,9 +6,13 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.notesdemocompose.domain.model.Note
+import com.example.notesdemocompose.domain.use_case.NoteUseCases
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AddEditNoteViewModel : ViewModel() {
+@HiltViewModel
+class AddEditNoteViewModel @Inject constructor(private val noteUseCases: NoteUseCases) : ViewModel() {
 
     private val _noteColor = mutableIntStateOf(Note.noteColors.random().toArgb())
     val noteColor: State<Int> = _noteColor
@@ -17,7 +21,7 @@ class AddEditNoteViewModel : ViewModel() {
 
         when (event) {
             is AddEditNoteEvent.ChangeColor -> _noteColor.intValue = event.color
-            is AddEditNoteEvent.SaveNote ->saveNote()
+            is AddEditNoteEvent.SaveNote -> saveNote()
         }
     }
 

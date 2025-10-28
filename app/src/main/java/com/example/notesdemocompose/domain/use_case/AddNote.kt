@@ -1,8 +1,5 @@
 package com.example.notesdemocompose.domain.use_case
 
-class AddNote {
-}
-
 class AddNote(
     private val repository: NoteRepository
 ) {
