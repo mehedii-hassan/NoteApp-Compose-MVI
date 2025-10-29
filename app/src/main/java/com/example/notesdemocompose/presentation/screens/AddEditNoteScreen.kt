@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.notesdemocompose.R
 import com.example.notesdemocompose.domain.model.Note
@@ -49,7 +50,8 @@ fun AddEditNoteScreen(
 ) {
 
     val context = LocalContext.current
-    val viewModel: AddEditNoteViewModel = viewModel()
+    //val viewModel: AddEditNoteViewModel = viewModel()
+    val viewModel = hiltViewModel<AddEditNoteViewModel>()
 
     val noteBGAnimatable = remember {
         Animatable(Color(viewModel.noteColor.value))
@@ -58,8 +60,11 @@ fun AddEditNoteScreen(
     val scope = rememberCoroutineScope()
     //var count = 0
     var count by remember { mutableIntStateOf(0) }
-    var title by remember { mutableStateOf("") }
-    var desc by remember { mutableStateOf("") }
+    // var title by remember { mutableStateOf("") }
+    //var desc by remember { mutableStateOf("") }
+
+    val title = viewModel.noteTitle.value
+    val desc = viewModel.noteDesc.value
 
 
 
@@ -125,8 +130,8 @@ fun AddEditNoteScreen(
             Spacer(modifier = Modifier.height(16.dp))
             OutlinedTextField(
                 value = title,
-                onValueChange = { newText ->
-                    title = newText
+                onValueChange = { newValue ->
+                    viewModel.onEvent(AddEditNoteEvent.EnteredTitle(newValue))
                 },
                 placeholder = { Text("Enter Title") },
                 label = { Text("Title") },
@@ -141,8 +146,8 @@ fun AddEditNoteScreen(
             Spacer(modifier = Modifier.height(16.dp))
             OutlinedTextField(
                 value = desc,
-                onValueChange = { newText ->
-                    desc = newText
+                onValueChange = { newValue ->
+                    viewModel.onEvent(AddEditNoteEvent.EnteredDesc(newValue))
                 },
                 label = { Text("Desc") },
                 modifier = Modifier

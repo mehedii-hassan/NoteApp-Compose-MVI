@@ -37,8 +37,6 @@ object AppModule {
     @Provides
     @Singleton
     fun provideNoteUseCases(repository: NoteRepository): NoteUseCases {
-        return NoteUseCases(
-            AddNote(repository)
-        )
+        return NoteUseCases(AddNote(repository))
     }
 }

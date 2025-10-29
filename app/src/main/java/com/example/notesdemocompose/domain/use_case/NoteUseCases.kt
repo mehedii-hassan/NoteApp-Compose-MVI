@@ -1,5 +1,5 @@
 package com.example.notesdemocompose.domain.use_case
 
 data class NoteUseCases(
-    val getNotes:AddNote
+    val addNote: AddNote
 )

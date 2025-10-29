@@ -1,5 +1,9 @@
 package com.example.notesdemocompose.domain.use_case
 
+import com.example.notesdemocompose.domain.model.InvalidNoteException
+import com.example.notesdemocompose.domain.model.Note
+import com.example.notesdemocompose.domain.repository.NoteRepository
+
 class AddNote(
     private val repository: NoteRepository
 ) {

@@ -16,33 +16,17 @@ import com.example.notesdemocompose.navigation.NavGraph
 import com.example.notesdemocompose.presentation.screens.AddEditNoteScreen
 import com.example.notesdemocompose.presentation.screens.NotesScreen
 import com.example.notesdemocompose.ui.theme.NotesDemoComposeTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             NotesDemoComposeTheme {
-
-                //NotesScreen()
                 NavGraph()
-                /*Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }*/
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-   /* NotesDemoComposeTheme {
-        Greeting("Android")
-    }*/
-    NotesScreen(rememberNavController())
 }
