@@ -6,6 +6,7 @@ import com.example.notesdemocompose.data.data_sourch.NoteDatabase
 import com.example.notesdemocompose.data.repository.NoteRepositoryImpl
 import com.example.notesdemocompose.domain.repository.NoteRepository
 import com.example.notesdemocompose.domain.use_case.AddNote
+import com.example.notesdemocompose.domain.use_case.GetNoteList
 import com.example.notesdemocompose.domain.use_case.NoteUseCases
 import dagger.Module
 import dagger.Provides
@@ -37,6 +38,9 @@ object AppModule {
     @Provides
     @Singleton
     fun provideNoteUseCases(repository: NoteRepository): NoteUseCases {
-        return NoteUseCases(AddNote(repository))
+        return NoteUseCases(
+            AddNote(repository),
+            GetNoteList(repository)
+        )
     }
 }

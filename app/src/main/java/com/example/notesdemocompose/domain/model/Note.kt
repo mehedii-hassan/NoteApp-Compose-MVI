@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 import com.example.notesdemocompose.ui.theme.*
 
 
-@Entity
+@Entity("tbl_note")
 data class Note(
     val title: String,
     val content: String,

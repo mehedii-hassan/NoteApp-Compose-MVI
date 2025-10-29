@@ -39,7 +39,7 @@ fun NoteItem(
     Box(
         modifier = modifier
             .background(
-                Color(0xffffffff),
+                Color(note.color),
                 shape =RoundedCornerShape(10.dp)
             )
             .fillMaxSize(),

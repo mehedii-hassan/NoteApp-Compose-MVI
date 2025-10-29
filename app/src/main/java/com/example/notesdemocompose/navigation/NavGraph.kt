@@ -22,7 +22,7 @@ fun NavGraph(
         }
 
         composable(Screen.AddEditNoteScreen.route) {
-            AddEditNoteScreen()
+            AddEditNoteScreen(navController)
         }
     }
 }

@@ -19,6 +19,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,13 +40,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.notesdemocompose.R
 import com.example.notesdemocompose.domain.model.Note
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun AddEditNoteScreen(
+    navController: NavController
 
 ) {
 
@@ -58,6 +63,25 @@ fun AddEditNoteScreen(
     }
 
     val scope = rememberCoroutineScope()
+
+
+    LaunchedEffect(true) {
+        Log.d("ExampleScreen", "Composable launched!")
+
+        viewModel.eventFlow.collectLatest { event ->
+            when (event) {
+                is AddEditNoteViewModel.UiEvent.ShowSnackBar -> {
+                    Toast.makeText(context, "$event", Toast.LENGTH_SHORT).show()
+                }
+
+                is AddEditNoteViewModel.UiEvent.SaveNote ->{
+                    Toast.makeText(context, "Successfully note saved", Toast.LENGTH_SHORT).show()
+                    navController.navigateUp()
+                }
+            }
+        }
+    }
+
     //var count = 0
     var count by remember { mutableIntStateOf(0) }
     // var title by remember { mutableStateOf("") }
@@ -166,5 +190,5 @@ fun AddEditNoteScreen(
 fun AddEditNoteScreenPreview(
 
 ) {
-    AddEditNoteScreen()
+    AddEditNoteScreen(rememberNavController())
 }

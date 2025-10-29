@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.notesdemocompose.domain.model.Note
@@ -35,16 +37,21 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun NotesScreen(
-    navController: NavController
+    navController: NavController,
+    noteList: List<Note> = emptyList()
 ) {
     val context = LocalContext.current
+    val viewmodel = hiltViewModel<HomeViewmodel>()
+    viewmodel.onEvent(NotesEvent.ShowNotes)
+
+
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFFFEB3B)),
         contentAlignment = Alignment.BottomEnd
-    ){
+    ) {
 
         Column(
             modifier = Modifier
@@ -78,9 +85,10 @@ fun NotesScreen(
 
 
             LazyColumn {
-                items(count = 7) { it ->
+
+                items(viewmodel.noteList.value) { noteItem ->
                     NoteItem(
-                        note = Note("Jetpack compose", "nothing", 1000L, 1),
+                        note = noteItem,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
@@ -88,7 +96,7 @@ fun NotesScreen(
                                      Screen.AddEditNoteScreen.route +
                                              "?noteId=${note.id}&noteColor=${note.color}"
                                  )*/
-                                Toast.makeText(context, "Clicked pos  $it", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Clicked pos  $noteItem", Toast.LENGTH_SHORT).show()
                             },
                         onDeleteClick = {
                             /* viewModel?.onEvent(NotesEvent.DeleteNote(note))
@@ -117,10 +125,9 @@ fun NotesScreen(
             containerColor = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 40.dp, end = 20.dp)
         ) {
-            Icon(Icons.Default.Add,"Add note")
+            Icon(Icons.Default.Add, "Add note")
         }
     }
-
 
 
 }
